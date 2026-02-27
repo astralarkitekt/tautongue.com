@@ -1,0 +1,127 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="The Algebra — Tau-Tongue">
+	<h1>The Algebra</h1>
+	<p class="page-lead">
+		Tau-Tongue is a deterministic symbolic pipeline. Text goes in. Structure comes out.
+		No randomness, no neural networks — just Pythagorean reduction feeding a 256-operator
+		algebra that braids, reduces, and derives narrative meaning from the mathematics itself.
+	</p>
+
+	<section>
+		<h2>The Pipeline</h2>
+		<p>Every interpretation follows the same invariant pipeline:</p>
+		<ol>
+			<li><strong>Text → Numbers</strong> — Pythagorean numerology converts each letter to a digit (A=1, B=2, ... Z=8)</li>
+			<li><strong>Numbers → Digital Root</strong> — iterative digit summation until a single root (or typal number) remains</li>
+			<li><strong>Digital Root → Archetype</strong> — the root maps to one of the BraidCraft archetypes</li>
+			<li><strong>Numbers → Symbolic Equation</strong> — the full digit string generates a 256-operator algebraic expression</li>
+			<li><strong>Equation → Braids</strong> — the equation decomposes into narrative threads</li>
+			<li><strong>Braids → Crucible</strong> — the thematic core operator surfaces</li>
+			<li><strong>Braids → Antagonist</strong> — the longest braid is the opposing force</li>
+			<li><strong>Everything → Narrative</strong> — all layers combine into a prose interpretation</li>
+		</ol>
+
+		<h2>The Constraint</h2>
+		<p>
+			The algebra is the constraint. It doesn't change. It doesn't care what you're making —
+			a novel, a song, a contemplative practice, a visual artwork. It cares about
+			<em>the shape of the thing</em>.
+		</p>
+		<p>
+			What <em>does</em> change is the vocabulary. As of v3.6.9, the entire pipeline is
+			config-injectable. Supply a <code>TauTongueConfig</code> and every layer — from
+			digital root reduction through narrative interpretation — operates within your
+			custom symbolic system.
+		</p>
+
+		<h2>Learn More</h2>
+		<div class="link-grid">
+			<a href="/algebra/operators/" class="link-card">
+				<span class="link-icon">△</span>
+				<strong>Operators</strong>
+				<span>The 256-operator symbol map</span>
+			</a>
+			<a href="/algebra/braidcraft/" class="link-card">
+				<span class="link-icon">∿</span>
+				<strong>BraidCraft</strong>
+				<span>Interpreting the braid structure</span>
+			</a>
+			<a href="/algebra/archetypes/" class="link-card">
+				<span class="link-icon">∞</span>
+				<strong>Archetypes</strong>
+				<span>The 11 BraidCraft archetypes</span>
+			</a>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.page-lead {
+		font-size: 1.1rem;
+		color: var(--color-text-muted);
+		margin-bottom: 2rem;
+		line-height: 1.8;
+	}
+
+	h2 {
+		margin-top: 2.5rem;
+		margin-bottom: 0.75rem;
+		color: var(--color-gold);
+	}
+
+	ol {
+		padding-left: 1.25rem;
+		margin-bottom: 1.5rem;
+	}
+
+	li {
+		margin-bottom: 0.75rem;
+		color: var(--color-text-muted);
+		line-height: 1.7;
+	}
+
+	li strong {
+		color: var(--color-text);
+	}
+
+	.link-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.link-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 1.25rem;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+		text-decoration: none;
+		transition: all var(--transition-fast);
+	}
+
+	.link-card:hover {
+		border-color: var(--color-cyan-dim);
+		background: var(--color-bg-elevated);
+	}
+
+	.link-icon {
+		font-size: 1.25rem;
+		color: var(--color-gold);
+	}
+
+	.link-card strong {
+		color: var(--color-text);
+	}
+
+	.link-card span:last-child {
+		font-size: 0.85rem;
+		color: var(--color-text-dim);
+	}
+</style>

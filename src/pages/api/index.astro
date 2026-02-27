@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="API Reference — Tau-Tongue">
+	<h1>API Reference</h1>
+	<p class="page-lead">
+		The full public API. Everything the package exports, documented.
+	</p>
+
+	<div class="api-grid">
+		<a href="/api/interpreter/" class="api-card">
+			<span class="api-icon">⊛</span>
+			<div>
+				<h2>TauTongueInterpreter</h2>
+				<p>The core interpreter. Text in, structured narrative data out. Config-injectable as of v3.</p>
+			</div>
+		</a>
+		<a href="/api/spine/" class="api-card">
+			<span class="api-icon">∿</span>
+			<div>
+				<h2>TauSpine</h2>
+				<p>Recursive narrative tree generator. Short stories to sagas.</p>
+			</div>
+		</a>
+		<a href="/api/config/" class="api-card">
+			<span class="api-icon">◇</span>
+			<div>
+				<h2>TauTongueConfig</h2>
+				<p>The config object that makes the entire pipeline yours. Archetypes, resonances, symbols, typal numbers.</p>
+			</div>
+		</a>
+		<a href="/api/types/" class="api-card">
+			<span class="api-icon">△</span>
+			<div>
+				<h2>Types</h2>
+				<p>All exported TypeScript types — results, braids, inflection points, palettes, spine nodes.</p>
+			</div>
+		</a>
+	</div>
+</Layout>
+
+<style>
+	.page-lead {
+		font-size: 1.1rem;
+		color: var(--color-text-muted);
+		margin-bottom: 2rem;
+	}
+
+	.api-grid {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.api-card {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		padding: 1.25rem 1.5rem;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+		text-decoration: none;
+		transition: all var(--transition-fast);
+	}
+
+	.api-card:hover {
+		border-color: var(--color-cyan-dim);
+		background: var(--color-bg-elevated);
+	}
+
+	.api-icon {
+		font-size: 1.5rem;
+		color: var(--color-gold);
+		flex-shrink: 0;
+		margin-top: 0.1rem;
+	}
+
+	.api-card h2 {
+		font-size: 1.1rem;
+		margin-bottom: 0.25rem;
+		color: var(--color-text);
+		font-family: var(--font-mono);
+	}
+
+	.api-card p {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		margin: 0;
+		line-height: 1.5;
+	}
+</style>

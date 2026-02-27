@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="The Manifesto — Tau-Tongue">
+	<h1>The Manifesto</h1>
+	<p class="page-lead">
+		The history, philosophy, and thinking behind Tau-Tongue.
+		How it was built. Why it works. What it means.
+	</p>
+
+	<section class="manifesto-placeholder">
+		<div class="placeholder-icon">∞</div>
+		<p>
+			The Manifesto is coming. It covers the origin story, the collision of M-Theory and
+			Pythagorean numerology, the techniques used by human and AI to interpret the equations,
+			and the philosophy of constraint-as-creativity that drives the entire system.
+		</p>
+		<p class="placeholder-sub">
+			In the meantime, you can read the origin story on the
+			<a href="https://astralarchitecture.com/blog" target="_blank" rel="noopener">Astral Architecture blog</a>.
+		</p>
+	</section>
+</Layout>
+
+<style>
+	.page-lead {
+		font-size: 1.1rem;
+		color: var(--color-text-muted);
+		margin-bottom: 2rem;
+		line-height: 1.8;
+	}
+
+	.manifesto-placeholder {
+		text-align: center;
+		padding: 4rem 2rem;
+		background: var(--color-bg-surface);
+		border: 1px dashed var(--color-border);
+		border-radius: 16px;
+	}
+
+	.placeholder-icon {
+		font-size: 3rem;
+		color: var(--color-gold-dim);
+		margin-bottom: 1.5rem;
+	}
+
+	.manifesto-placeholder p {
+		max-width: 520px;
+		margin: 0 auto 1rem;
+		line-height: 1.8;
+	}
+
+	.placeholder-sub {
+		font-size: 0.9rem;
+		color: var(--color-text-dim);
+	}
+</style>

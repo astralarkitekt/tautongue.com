@@ -1,0 +1,20 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="Spine Generator Demo — Tau-Tongue">
+	<h1>Spine Generator</h1>
+	<p class="page-lead">
+		Recursive TauSpine tree visualization from input text. Watch a full narrative skeleton 
+		emerge — from short stories to epics.
+	</p>
+	<a href="https://tools.astralarchitecture.com/tau-tongue/demos/spine-generator.html" target="_blank" rel="noopener" class="launch-btn">
+		Launch Demo ↗
+	</a>
+</Layout>
+
+<style>
+	.page-lead { font-size: 1.1rem; color: var(--color-text-muted); margin-bottom: 2rem; }
+	.launch-btn { display: inline-flex; align-items: center; padding: 0.75rem 2rem; background: var(--color-cyan-dim); color: var(--color-text); border-radius: 8px; font-weight: 500; text-decoration: none; transition: all var(--transition-fast); }
+	.launch-btn:hover { background: var(--color-cyan); color: var(--color-bg-deep); }
+</style>

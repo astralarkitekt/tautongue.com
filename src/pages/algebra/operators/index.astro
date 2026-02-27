@@ -1,0 +1,302 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { DEFAULT_SYMBOL_MAP, getSymbols } from '@astralarkitekt/tau-tongue';
+
+const symbols = getSymbols();
+const symbolData = symbols.map((sym: string) => {
+	const def = DEFAULT_SYMBOL_MAP[sym];
+	return {
+		symbol: sym,
+		name: def?.name ?? 'Unknown',
+		mathMeaning: def?.mathMeaning ?? '',
+		metaphoricalMeaning: def?.metaphoricalMeaning ?? '',
+	};
+});
+---
+
+<Layout title="Operators — Tau-Tongue">
+	<h1>Operators</h1>
+	<p class="page-lead">
+		The 256-operator symbol algebra. Every operator carries a mathematical meaning and a
+		metaphorical meaning. The algebra doesn't know the difference — it just composes.
+	</p>
+
+	<section>
+		<h2>Using the Symbol Map</h2>
+		<pre><code>import {'{'} DEFAULT_SYMBOL_MAP, getSymbols {'}'} from '@astralarkitekt/tau-tongue';
+
+const symbols = getSymbols();              // string[] — all 256 glyphs
+const dot = DEFAULT_SYMBOL_MAP['•'];
+// {'{'} name: "Dot Operator", mathMeaning: "...", metaphoricalMeaning: "..." {'}'}</code></pre>
+	</section>
+
+	<section>
+		<h2>Default Symbol Set</h2>
+		<p class="section-desc">Tap any symbol to reveal its meanings. {symbols.length} operators, each carrying dual significance.</p>
+
+		<div class="symbol-grid" id="symbol-grid">
+			{symbolData.map((s: { symbol: string; name: string; mathMeaning: string; metaphoricalMeaning: string }, i: number) => (
+				<button
+					class="symbol-cell"
+					data-index={i}
+					data-symbol={s.symbol}
+					data-name={s.name}
+					data-math={s.mathMeaning}
+					data-metaphor={s.metaphoricalMeaning}
+					aria-label={`${s.symbol} — ${s.name}`}
+				>
+					<span class="symbol-glyph">{s.symbol}</span>
+				</button>
+			))}
+		</div>
+
+		<div class="symbol-card" id="symbol-card" aria-hidden="true">
+			<button class="card-close" id="card-close" aria-label="Close">×</button>
+			<div class="card-symbol" id="card-symbol"></div>
+			<div class="card-name" id="card-name"></div>
+			<div class="card-divider"></div>
+			<div class="card-section">
+				<span class="card-label">Mathematical</span>
+				<p id="card-math"></p>
+			</div>
+			<div class="card-section">
+				<span class="card-label">Metaphorical</span>
+				<p id="card-metaphor"></p>
+			</div>
+		</div>
+
+		<div class="card-overlay" id="card-overlay"></div>
+	</section>
+</Layout>
+
+<script>
+	const grid = document.getElementById('symbol-grid');
+	const card = document.getElementById('symbol-card');
+	const overlay = document.getElementById('card-overlay');
+	const closeBtn = document.getElementById('card-close');
+	const cardSymbol = document.getElementById('card-symbol');
+	const cardName = document.getElementById('card-name');
+	const cardMath = document.getElementById('card-math');
+	const cardMetaphor = document.getElementById('card-metaphor');
+
+	let activeCell: HTMLElement | null = null;
+
+	function openCard(cell: HTMLElement) {
+		if (!card || !cardSymbol || !cardName || !cardMath || !cardMetaphor || !overlay) return;
+
+		if (activeCell) activeCell.classList.remove('active');
+		activeCell = cell;
+		cell.classList.add('active');
+
+		cardSymbol.textContent = cell.dataset.symbol || '';
+		cardName.textContent = cell.dataset.name || '';
+		cardMath.textContent = cell.dataset.math || '';
+		cardMetaphor.textContent = cell.dataset.metaphor || '';
+
+		card.classList.add('visible');
+		card.setAttribute('aria-hidden', 'false');
+		overlay.classList.add('visible');
+	}
+
+	function closeCard() {
+		if (!card || !overlay) return;
+		card.classList.remove('visible');
+		card.setAttribute('aria-hidden', 'true');
+		overlay.classList.remove('visible');
+		if (activeCell) {
+			activeCell.classList.remove('active');
+			activeCell = null;
+		}
+	}
+
+	grid?.addEventListener('click', (e) => {
+		const cell = (e.target as HTMLElement).closest('.symbol-cell') as HTMLElement;
+		if (cell) openCard(cell);
+	});
+
+	closeBtn?.addEventListener('click', closeCard);
+	overlay?.addEventListener('click', closeCard);
+
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') closeCard();
+	});
+</script>
+
+<style>
+	.page-lead {
+		font-size: 1.1rem;
+		color: var(--color-text-muted);
+		margin-bottom: 1.5rem;
+		line-height: 1.8;
+	}
+
+	h2 {
+		margin-top: 2.5rem;
+		margin-bottom: 0.75rem;
+		color: var(--color-gold);
+	}
+
+	.section-desc {
+		color: var(--color-text-muted);
+		margin-bottom: 1.25rem;
+		font-size: 0.95rem;
+	}
+
+	/* ---- Symbol Grid ---- */
+	.symbol-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+		gap: 4px;
+	}
+
+	.symbol-cell {
+		aspect-ratio: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 6px;
+		cursor: pointer;
+		transition: all var(--transition-fast);
+		padding: 0;
+		color: var(--color-text-muted);
+		font-family: inherit;
+	}
+
+	.symbol-cell:hover {
+		background: var(--color-bg-elevated);
+		border-color: var(--color-cyan-dim);
+		color: var(--color-gold);
+		transform: scale(1.1);
+		z-index: 2;
+	}
+
+	.symbol-cell.active {
+		background: var(--color-bg-hover);
+		border-color: var(--color-cyan);
+		color: var(--color-gold-bright);
+		box-shadow: 0 0 12px rgba(56, 200, 200, 0.25);
+	}
+
+	.symbol-glyph {
+		font-size: 1.2rem;
+		line-height: 1;
+	}
+
+	/* ---- Symbol Card (overlay detail) ---- */
+	.symbol-card {
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%) scale(0.9);
+		width: 380px;
+		max-width: 90vw;
+		background: var(--color-bg-elevated);
+		border: 1px solid var(--color-border-hover);
+		border-radius: 16px;
+		padding: 2rem;
+		z-index: 1001;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 200ms ease, transform 200ms ease;
+		box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+	}
+
+	.symbol-card.visible {
+		opacity: 1;
+		pointer-events: auto;
+		transform: translate(-50%, -50%) scale(1);
+	}
+
+	.card-close {
+		position: absolute;
+		top: 0.75rem;
+		right: 1rem;
+		background: none;
+		border: none;
+		color: var(--color-text-dim);
+		font-size: 1.5rem;
+		cursor: pointer;
+		padding: 0.25rem;
+		line-height: 1;
+		transition: color var(--transition-fast);
+	}
+
+	.card-close:hover {
+		color: var(--color-text);
+	}
+
+	.card-symbol {
+		font-size: 3.5rem;
+		text-align: center;
+		color: var(--color-gold-bright);
+		margin-bottom: 0.25rem;
+		line-height: 1.2;
+	}
+
+	.card-name {
+		text-align: center;
+		font-size: 1.1rem;
+		font-weight: 600;
+		color: var(--color-text);
+		margin-bottom: 1rem;
+	}
+
+	.card-divider {
+		height: 1px;
+		background: linear-gradient(90deg, transparent, var(--color-border-hover), transparent);
+		margin-bottom: 1.25rem;
+	}
+
+	.card-section {
+		margin-bottom: 1rem;
+	}
+
+	.card-label {
+		display: block;
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-cyan);
+		margin-bottom: 0.3rem;
+	}
+
+	.card-section p {
+		font-size: 0.925rem;
+		color: var(--color-text-muted);
+		margin: 0;
+		line-height: 1.6;
+	}
+
+	/* ---- Overlay ---- */
+	.card-overlay {
+		position: fixed;
+		inset: 0;
+		background: rgba(0, 0, 0, 0.6);
+		z-index: 1000;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 200ms ease;
+	}
+
+	.card-overlay.visible {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	@media (max-width: 768px) {
+		.symbol-grid {
+			grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+		}
+
+		.symbol-glyph {
+			font-size: 1rem;
+		}
+
+		.symbol-card {
+			padding: 1.5rem;
+		}
+	}
+</style>

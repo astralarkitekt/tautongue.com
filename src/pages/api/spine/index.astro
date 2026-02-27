@@ -1,0 +1,91 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="TauSpine — API Reference — Tau-Tongue">
+	<h1><code>TauSpine</code></h1>
+	<p class="page-lead">
+		Recursive narrative structure generator. Feed it text and a format — get a story skeleton.
+	</p>
+
+	<section>
+		<h2>Usage</h2>
+		<pre><code>import {'{'} createTauSpine, SpineFormat {'}'} from '@astralarkitekt/tau-tongue';
+
+const spine = await createTauSpine('Once upon a time', SpineFormat.NOVEL);
+console.log(spine.spine);   // TauSpineNode[]
+console.log(spine.stats);   // {'{'} totalNodes, maxDepth, generationTime {'}'}</code></pre>
+
+		<h2>SpineFormat</h2>
+		<div class="format-table">
+			<div class="format-row"><span class="format-name">SHORT</span><span class="format-val">6</span><span>Short story</span></div>
+			<div class="format-row"><span class="format-name">NOVELETTE</span><span class="format-val">7</span><span>Novelette</span></div>
+			<div class="format-row"><span class="format-name">NOVELLA</span><span class="format-val">8</span><span>Novella</span></div>
+			<div class="format-row"><span class="format-name">NOVEL</span><span class="format-val">9</span><span>Novel</span></div>
+			<div class="format-row"><span class="format-name">EPIC</span><span class="format-val">11</span><span>Epic</span></div>
+			<div class="format-row"><span class="format-name">SAGA</span><span class="format-val">22</span><span>Saga</span></div>
+		</div>
+
+		<h2>Methods</h2>
+		<div class="method">
+			<h3><code>spine.flatten(): FlattenedScene[]</code></h3>
+			<p>Flatten the recursive tree into a simple scene list.</p>
+		</div>
+		<div class="method">
+			<h3><code>getPath(scene): string</code></h3>
+			<p>Get the formatted path string for a scene in the tree.</p>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.page-lead { font-size: 1.1rem; color: var(--color-text-muted); margin-bottom: 2rem; }
+	h2 { margin-top: 2.5rem; margin-bottom: 0.75rem; color: var(--color-gold); }
+
+	.format-table {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		margin-top: 0.5rem;
+	}
+
+	.format-row {
+		display: flex;
+		gap: 1rem;
+		padding: 0.5rem 1rem;
+		background: var(--color-bg-surface);
+		border-radius: 6px;
+		font-size: 0.875rem;
+		align-items: center;
+	}
+
+	.format-name {
+		font-family: var(--font-mono);
+		color: var(--color-cyan);
+		width: 110px;
+		flex-shrink: 0;
+	}
+
+	.format-val {
+		font-family: var(--font-mono);
+		color: var(--color-gold);
+		width: 30px;
+		flex-shrink: 0;
+	}
+
+	.format-row span:last-child {
+		color: var(--color-text-muted);
+	}
+
+	.method {
+		padding: 1rem 1.25rem;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		margin-bottom: 0.75rem;
+	}
+
+	.method h3 { font-size: 0.95rem; margin-bottom: 0.5rem; font-family: var(--font-mono); }
+	.method h3 code { background: none; padding: 0; color: var(--color-cyan); font-size: 0.95rem; }
+	.method p { font-size: 0.875rem; color: var(--color-text-muted); margin: 0; }
+</style>

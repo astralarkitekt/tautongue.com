@@ -1,0 +1,156 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const demos = [
+	{
+		name: 'Interpreter',
+		slug: 'interpreter',
+		icon: '△',
+		url: 'https://tools.astralarchitecture.com/tau-tongue/demos/interpreter.html',
+		description: 'Full result workbench — digital root, archetype, equation, braid, crucible, narrative. The whole pipeline, laid bare.',
+	},
+	{
+		name: 'Spine Generator',
+		slug: 'spine-generator',
+		icon: '⊕',
+		url: 'https://tools.astralarchitecture.com/tau-tongue/demos/spine-generator.html',
+		description: 'Recursive TauSpine tree visualization from input text. Watch a story skeleton grow from a single spark.',
+	},
+	{
+		name: 'TauSigils',
+		slug: 'sigils',
+		icon: '∿',
+		url: 'https://tools.astralarchitecture.com/tau-tongue/demos/TauSigils.html',
+		description: 'Ethereal continuous-line sigil drawings from braid structure. The algebra draws itself.',
+	},
+	{
+		name: 'TauGlyphs',
+		slug: 'glyphs',
+		icon: '◇',
+		url: 'https://tools.astralarchitecture.com/tau-tongue/demos/TauGlyphs.html',
+		description: 'Colored node graphs showing structural braid relationships. Structure as color, connection as meaning.',
+	},
+	{
+		name: 'TauAlchemy',
+		slug: 'alchemy',
+		icon: '∞',
+		url: 'https://tools.astralarchitecture.com/tau-tongue/demos/TauAlchemy.html',
+		description: 'Animated alchemical seal geometry driven by braid data. Sacred geometry from pure algebra.',
+	},
+	{
+		name: 'TauAstrolabe',
+		slug: 'astrolabe',
+		icon: '⊘',
+		url: 'https://tools.astralarchitecture.com/tau-tongue/demos/TauAstrolabe.html',
+		description: 'Alchemical system (v3 config) — celestial orbit visualization. Seven classical planets, driven by your text.',
+	},
+	{
+		name: 'TauAether',
+		slug: 'aether',
+		icon: '↑',
+		url: 'https://tools.astralarchitecture.com/tau-tongue/demos/TauAether.html',
+		description: 'Norse Runic system (v3 config) — organic aether energy fields. Nine worlds of Yggdrasil in simplex noise.',
+	},
+	{
+		name: 'Jung-Tongue',
+		slug: 'jung-tongue',
+		icon: '⊛',
+		url: 'https://tools.astralarchitecture.com/tau-tongue/demos/JungTongue.html',
+		description: 'Jungian chatbot — 12 archetypes, session persistence, voice input. It feels like talking to something. It is not an LLM.',
+	},
+];
+---
+
+<Layout title="Demo Gallery — Tau-Tongue">
+	<h1>Demo Gallery</h1>
+	<p class="page-lead">
+		Eight live demos. Same algebra, wildly different outputs. Each one is a different lens
+		on the same underlying symbolic pipeline.
+	</p>
+
+	<div class="demo-grid">
+		{demos.map((demo) => (
+			<a href={demo.url} target="_blank" rel="noopener" class="demo-card">
+				<div class="demo-header">
+					<span class="demo-icon">{demo.icon}</span>
+					<h2 class="demo-name">{demo.name}</h2>
+					<span class="external-badge">Live ↗</span>
+				</div>
+				<p class="demo-desc">{demo.description}</p>
+			</a>
+		))}
+	</div>
+</Layout>
+
+<style>
+	.page-lead {
+		font-size: 1.1rem;
+		color: var(--color-text-muted);
+		margin-bottom: 2rem;
+		line-height: 1.8;
+	}
+
+	.demo-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+		gap: 1rem;
+	}
+
+	.demo-card {
+		padding: 1.5rem;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+		text-decoration: none;
+		transition: all var(--transition-fast);
+	}
+
+	.demo-card:hover {
+		border-color: var(--color-cyan-dim);
+		background: var(--color-bg-elevated);
+		transform: translateY(-2px);
+	}
+
+	.demo-header {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.demo-icon {
+		font-size: 1.5rem;
+		color: var(--color-gold);
+	}
+
+	.demo-name {
+		font-size: 1.1rem;
+		font-weight: 600;
+		color: var(--color-text);
+		margin: 0;
+		flex: 1;
+	}
+
+	.external-badge {
+		font-size: 0.7rem;
+		padding: 0.2rem 0.5rem;
+		background: var(--color-bg-hover);
+		border: 1px solid var(--color-border);
+		border-radius: 4px;
+		color: var(--color-cyan);
+		font-family: var(--font-mono);
+	}
+
+	.demo-desc {
+		font-size: 0.9rem;
+		color: var(--color-text-muted);
+		line-height: 1.6;
+		margin: 0;
+	}
+
+	@media (max-width: 768px) {
+		.demo-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

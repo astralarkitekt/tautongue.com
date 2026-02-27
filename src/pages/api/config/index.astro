@@ -1,0 +1,73 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="TauTongueConfig — API Reference — Tau-Tongue">
+	<h1><code>TauTongueConfig</code></h1>
+	<p class="page-lead">
+		The config object that makes the entire pipeline yours. Every field is optional.
+		Omitted fields fall back to BraidCraft defaults.
+	</p>
+
+	<section>
+		<h2>Fields</h2>
+		<div class="field">
+			<h3><code>archetypeMap</code></h3>
+			<p><code>Record&lt;number, string&gt;</code> — Digital root → archetype name. Keys define valid reduction endpoints.</p>
+		</div>
+		<div class="field">
+			<h3><code>archetypeDescriptions</code></h3>
+			<p><code>Record&lt;string, string&gt;</code> — Archetype name → prose description.</p>
+		</div>
+		<div class="field">
+			<h3><code>resonanceMap</code></h3>
+			<p><code>Record&lt;number, string&gt;</code> — Digital root → resonance label.</p>
+		</div>
+		<div class="field">
+			<h3><code>resonanceDescriptions</code></h3>
+			<p><code>Record&lt;string, string&gt;</code> — Resonance label → prose description.</p>
+		</div>
+		<div class="field">
+			<h3><code>archetypeFunctionMap</code></h3>
+			<p><code>Record&lt;number, SceneFunction&gt;</code> — Digital root → narrative scene function.</p>
+		</div>
+		<div class="field">
+			<h3><code>symbolMap</code></h3>
+			<p><code>Record&lt;string, SymbolDefinition&gt;</code> — Custom 256-operator algebra.</p>
+		</div>
+		<div class="field">
+			<h3><code>typalNumbers</code></h3>
+			<p><code>number[]</code> — Numbers that halt digital-root reduction (default: <code>[11, 22]</code>).</p>
+		</div>
+
+		<h2>Example: Jungian Config</h2>
+		<pre><code>const jungian = new TauTongueInterpreter({'{'} 
+  archetypeMap: {'{'} 
+    1: 'The Hero', 2: 'The Shadow', 3: 'The Anima',
+    // ... up to 12
+  {'}'},
+  resonanceMap: {'{'} 
+    1: 'QUEST', 2: 'REPRESSION', 3: 'INTUITION',
+    // ...
+  {'}'},
+  typalNumbers: [10, 11, 12],
+{'}'});</code></pre>
+	</section>
+</Layout>
+
+<style>
+	.page-lead { font-size: 1.1rem; color: var(--color-text-muted); margin-bottom: 2rem; }
+	h2 { margin-top: 2.5rem; margin-bottom: 0.75rem; color: var(--color-gold); }
+
+	.field {
+		padding: 1rem 1.25rem;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		margin-bottom: 0.5rem;
+	}
+
+	.field h3 { font-size: 0.95rem; margin-bottom: 0.35rem; }
+	.field h3 code { background: none; padding: 0; color: var(--color-cyan); font-size: 0.95rem; }
+	.field p { font-size: 0.875rem; color: var(--color-text-muted); margin: 0; }
+</style>

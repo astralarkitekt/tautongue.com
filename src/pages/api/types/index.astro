@@ -1,0 +1,81 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const types = [
+	{ name: 'TauTongueConfig', desc: 'Configuration object for custom symbolic systems' },
+	{ name: 'TauTongueResult', desc: 'Complete pipeline output — archetype, equation, braid, crucible, narrative' },
+	{ name: 'TauTongueAntagonist', desc: 'The antagonist extracted from the longest braid' },
+	{ name: 'BraidInterpretation', desc: 'Interpreted braid structure' },
+	{ name: 'InflectionPoint', desc: 'Narrative pivot points from interference analysis' },
+	{ name: 'NarrativePalette', desc: 'Scene function distribution across the braid' },
+	{ name: 'RenderOptions', desc: 'Canvas rendering options for tau spiral' },
+	{ name: 'PythagoreanConfig', desc: 'Low-level numerological reduction config' },
+	{ name: 'SymbolDefinition', desc: 'Operator definition: name, mathMeaning, metaphoricalMeaning' },
+	{ name: 'TauSpineNode', desc: 'A node in the recursive narrative tree' },
+	{ name: 'TauSpineResult', desc: 'Complete spine generation result' },
+	{ name: 'FlattenedTauSpineResult', desc: 'Flattened spine result' },
+	{ name: 'FlattenedScene', desc: 'A single scene from a flattened spine' },
+	{ name: 'ArchetypalMatrix', desc: 'Matrix of archetypal relationships' },
+	{ name: 'ArchetypalEntry', desc: 'Single entry in the archetypal matrix' },
+	{ name: 'FormatData', desc: 'Narrative format specification data' },
+	{ name: 'UnitSpec', desc: 'Story unit specification' },
+];
+---
+
+<Layout title="Types — API Reference — Tau-Tongue">
+	<h1>Types</h1>
+	<p class="page-lead">All exported TypeScript types.</p>
+
+	<pre><code>import type {'{'} 
+  TauTongueConfig,
+  TauTongueResult,
+  TauTongueAntagonist,
+  BraidInterpretation,
+  InflectionPoint,
+  NarrativePalette,
+  // ... 
+{'}'} from '@astralarkitekt/tau-tongue';</code></pre>
+
+	<div class="type-list">
+		{types.map((t) => (
+			<div class="type-item">
+				<code class="type-name">{t.name}</code>
+				<span class="type-desc">{t.desc}</span>
+			</div>
+		))}
+	</div>
+</Layout>
+
+<style>
+	.page-lead { font-size: 1.1rem; color: var(--color-text-muted); margin-bottom: 2rem; }
+
+	.type-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin-top: 2rem;
+	}
+
+	.type-item {
+		display: flex;
+		align-items: baseline;
+		gap: 1rem;
+		padding: 0.6rem 1rem;
+		background: var(--color-bg-surface);
+		border-radius: 6px;
+	}
+
+	.type-name {
+		font-family: var(--font-mono);
+		color: var(--color-cyan);
+		font-size: 0.9rem;
+		flex-shrink: 0;
+		background: none;
+		padding: 0;
+	}
+
+	.type-desc {
+		font-size: 0.85rem;
+		color: var(--color-text-muted);
+	}
+</style>

@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Quick Start — Tau-Tongue">
+	<h1>Quick Start</h1>
+	<p class="page-lead">From zero to symbolic equation in under two minutes. Let's go.</p>
+
+	<section>
+		<h2>1. Install</h2>
+		<pre><code>npm install @astralarkitekt/tau-tongue</code></pre>
+
+		<h2>2. Interpret</h2>
+		<pre><code>import {'{'} TauTongueInterpreter {'}'} from '@astralarkitekt/tau-tongue';
+
+const interpreter = new TauTongueInterpreter();
+const result = interpreter.interpret('Your text goes here');
+
+console.log(result.archetype);
+console.log(result.resonance);
+console.log(result.symbolicEquation);
+console.log(result.crucible);
+console.log(result.narrativeInterpretation);</code></pre>
+
+		<h2>3. Understand</h2>
+		<p>The <code>TauTongueResult</code> object contains everything the pipeline produces:</p>
+		<ul>
+			<li><strong>Digital Root</strong> — the Pythagorean reduction of your input text</li>
+			<li><strong>Archetype</strong> — the narrative archetype the root maps to</li>
+			<li><strong>Resonance</strong> — the thematic resonance category</li>
+			<li><strong>Symbolic Equation</strong> — the full 256-operator algebraic expression</li>
+			<li><strong>Braid</strong> — the decomposed narrative threads</li>
+			<li><strong>Crucible</strong> — the thematic core operator + archetype</li>
+			<li><strong>Antagonist</strong> — the longest braid, surfaced as the opposing force</li>
+			<li><strong>Narrative Interpretation</strong> — a prose interpretation of the equation</li>
+		</ul>
+
+		<h2>4. Go Deeper</h2>
+		<p>Ready for the full algebra? Head to the <a href="/algebra/">Algebra Overview</a>.</p>
+		<p>Want to see what the system can do? Check out the <a href="/demos/">Demo Gallery</a>.</p>
+	</section>
+</Layout>
+
+<style>
+	.page-lead {
+		font-size: 1.15rem;
+		color: var(--color-text-muted);
+		margin-bottom: 2rem;
+	}
+
+	h2 {
+		margin-top: 2.5rem;
+		margin-bottom: 0.75rem;
+		color: var(--color-gold);
+	}
+
+	ul {
+		padding-left: 1.25rem;
+		margin-bottom: 1.5rem;
+	}
+
+	li {
+		margin-bottom: 0.5rem;
+		color: var(--color-text-muted);
+		line-height: 1.7;
+	}
+
+	li strong {
+		color: var(--color-text);
+	}
+</style>

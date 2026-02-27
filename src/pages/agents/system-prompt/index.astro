@@ -1,0 +1,239 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const promptRaw = await import('../../../assets/prompts/tau-tongue-braidcraft-primer_system-prompt.md?raw');
+const promptText = (promptRaw as any).default ?? promptRaw;
+---
+
+<Layout title="System Prompt — Tau-Tongue">
+	<h1>Interpreter System Prompt</h1>
+	<p class="page-lead">
+		This is the <strong>BraidCraft Interpreter Primer</strong>&nbsp;— a system prompt that
+		teaches any capable LLM how to decode Tau-Tongue equations into narrative structure using
+		the Six Lenses of BraidCraft.
+	</p>
+
+	<section class="model-rec">
+		<h2>Recommended Models</h2>
+		<p class="section-desc">
+			Any model with <strong>&gt;&thinsp;4 B parameters</strong> should handle the prompt well.
+			The following have been explicitly vetted:
+		</p>
+		<div class="model-grid">
+			<div class="model-card">
+				<span class="model-badge local">Local / OSS</span>
+				<ul>
+					<li>Gemma 3 : 4B</li>
+					<li>Qwen 3 : 8B</li>
+					<li>Llama 3.1 : 8B</li>
+					<li>GPT-OSS : 20B</li>
+				</ul>
+			</div>
+			<div class="model-card">
+				<span class="model-badge cloud">Cloud / API</span>
+				<ul>
+					<li>Claude Sonnet 4.5+</li>
+					<li>GPT-4o+</li>
+					<li>Gemini 3</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<h2>The Prompt</h2>
+		<div class="prompt-actions">
+			<button class="btn-action" id="btn-copy" title="Copy to clipboard">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+				<span>Copy to clipboard</span>
+			</button>
+			<button class="btn-action" id="btn-download" title="Download .md">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+				<span>Download Markdown</span>
+			</button>
+		</div>
+
+		<div class="prompt-block" id="prompt-block">
+			<pre><code id="prompt-text" set:text={promptText} /></pre>
+		</div>
+	</section>
+
+	<section class="usage-section">
+		<h2>Usage Tips</h2>
+		<ul class="tips-list">
+			<li>Paste the prompt as the <strong>system message</strong> (or first user message if your client doesn't support system prompts).</li>
+			<li>Then send a Tau-Tongue equation as the user message — e.g. <code>⊰(11,[⋐(2,8,5,7,1,6),⋳(1,6,5,5)])</code></li>
+			<li>Ask for a specific format: <em>"Write a short scene"</em>, <em>"Give me an outline"</em>, or <em>"Synopsis with character notes."</em></li>
+			<li>For the best results, pair this prompt with the <a href="/agents/mcp-server/">Tau-Tongue MCP Server</a> so the LLM can call the algebra tools directly.</li>
+		</ul>
+	</section>
+</Layout>
+
+<script>
+	const promptEl = document.getElementById('prompt-text');
+	const copyBtn = document.getElementById('btn-copy');
+	const dlBtn = document.getElementById('btn-download');
+
+	copyBtn?.addEventListener('click', async () => {
+		const text = promptEl?.textContent ?? '';
+		try {
+			await navigator.clipboard.writeText(text);
+			const span = copyBtn.querySelector('span');
+			if (span) { span.textContent = 'Copied!'; setTimeout(() => span.textContent = 'Copy to clipboard', 2000); }
+		} catch { /* fallback noop */ }
+	});
+
+	dlBtn?.addEventListener('click', () => {
+		const text = promptEl?.textContent ?? '';
+		const blob = new Blob([text], { type: 'text/markdown' });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = 'tau-tongue-braidcraft-primer_system-prompt.md';
+		a.click();
+		URL.revokeObjectURL(url);
+	});
+</script>
+
+<style>
+	.page-lead {
+		font-size: 1.1rem;
+		color: var(--color-text-muted);
+		margin-bottom: 2rem;
+		line-height: 1.8;
+	}
+
+	h2 {
+		margin-top: 2.5rem;
+		margin-bottom: 0.75rem;
+		color: var(--color-gold);
+	}
+
+	.section-desc {
+		color: var(--color-text-muted);
+		margin-bottom: 1rem;
+		font-size: 0.95rem;
+	}
+
+	/* ---- Model recommendation cards ---- */
+	.model-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 1rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.model-card {
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+		padding: 1rem 1.25rem;
+	}
+
+	.model-card ul {
+		list-style: none;
+		padding: 0;
+		margin: 0.75rem 0 0;
+	}
+
+	.model-card li {
+		padding: 0.3rem 0;
+		font-size: 0.9rem;
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+	}
+
+	.model-badge {
+		display: inline-block;
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		padding: 0.2rem 0.6rem;
+		border-radius: 4px;
+	}
+
+	.model-badge.local {
+		background: rgba(56, 200, 200, 0.15);
+		color: var(--color-cyan);
+	}
+
+	.model-badge.cloud {
+		background: rgba(240, 192, 80, 0.15);
+		color: var(--color-gold);
+	}
+
+	/* ---- Prompt actions ---- */
+	.prompt-actions {
+		display: flex;
+		gap: 0.75rem;
+		margin-bottom: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.btn-action {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 1rem;
+		font-size: 0.85rem;
+		font-family: inherit;
+		color: var(--color-text);
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		cursor: pointer;
+		transition: all var(--transition-fast);
+	}
+
+	.btn-action:hover {
+		border-color: var(--color-cyan-dim);
+		background: var(--color-bg-elevated);
+	}
+
+	/* ---- Prompt block ---- */
+	.prompt-block {
+		background: var(--color-bg-deep);
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+		padding: 1.5rem;
+		overflow-x: auto;
+		max-height: 70vh;
+		overflow-y: auto;
+	}
+
+	.prompt-block pre {
+		margin: 0;
+		background: transparent;
+		border: none;
+		padding: 0;
+	}
+
+	.prompt-block code {
+		font-size: 0.82rem;
+		line-height: 1.7;
+		white-space: pre-wrap;
+		word-wrap: break-word;
+		color: var(--color-text-muted);
+	}
+
+	/* ---- Tips ---- */
+	.usage-section {
+		margin-top: 3rem;
+	}
+
+	.tips-list {
+		padding-left: 1.25rem;
+	}
+
+	.tips-list li {
+		margin: 0.5rem 0;
+		font-size: 0.95rem;
+		color: var(--color-text-muted);
+		line-height: 1.7;
+	}
+
+	.tips-list code {
+		font-size: 0.82rem;
+	}
+</style>

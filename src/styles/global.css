@@ -1,0 +1,164 @@
+/* ============================================
+   Tau-Tongue Global Styles
+   Dark blue, white, gold with cyan-teal accents
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Core palette */
+  --color-bg-deep:       #0a0e1a;
+  --color-bg:            #0f1629;
+  --color-bg-surface:    #151d33;
+  --color-bg-elevated:   #1a2440;
+  --color-bg-hover:      #1f2d4d;
+
+  /* Text */
+  --color-text:          #e8ecf4;
+  --color-text-muted:    #8b95ab;
+  --color-text-dim:      #5a6578;
+
+  /* Gold accent */
+  --color-gold:          #f0c050;
+  --color-gold-bright:   #ffd966;
+  --color-gold-dim:      #b8932e;
+
+  /* Cyan-teal accent */
+  --color-cyan:          #38c8c8;
+  --color-cyan-bright:   #5ef0e6;
+  --color-cyan-dim:      #1a8a8a;
+
+  /* Purple (💜 brand) */
+  --color-purple:        #a855f7;
+  --color-purple-dim:    #7c3aed;
+
+  /* Borders & lines */
+  --color-border:        #1e2a45;
+  --color-border-hover:  #2a3a5a;
+
+  /* Sidebar */
+  --sidebar-width:       260px;
+  --sidebar-width-collapsed: 0px;
+
+  /* Content */
+  --content-max-width:   860px;
+  --content-padding:     2rem;
+
+  /* Typography */
+  --font-body:           'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:           'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Transitions */
+  --transition-fast:     150ms ease;
+  --transition-base:     250ms ease;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg-deep);
+  color: var(--color-text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.375rem; }
+h4 { font-size: 1.125rem; }
+
+p {
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+}
+
+a {
+  color: var(--color-cyan);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-cyan-bright);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+code {
+  background: var(--color-bg-elevated);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--color-gold);
+}
+
+pre {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+/* Utilities */
+.text-gold { color: var(--color-gold); }
+.text-cyan { color: var(--color-cyan); }
+.text-purple { color: var(--color-purple); }
+.text-muted { color: var(--color-text-muted); }
+.text-dim { color: var(--color-text-dim); }
+
+.font-mono { font-family: var(--font-mono); }
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-hover);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-dim);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-cyan-dim);
+  color: var(--color-text);
+}

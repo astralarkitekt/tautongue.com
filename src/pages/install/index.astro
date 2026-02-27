@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Installation — Tau-Tongue">
+	<h1>Installation</h1>
+	<p class="page-lead">Tau-Tongue is a TypeScript ESM package. Zero dependencies. Pure algebra.</p>
+
+	<section>
+		<h2>npm</h2>
+		<pre><code>npm install @astralarkitekt/tau-tongue</code></pre>
+
+		<h2>pnpm</h2>
+		<pre><code>pnpm add @astralarkitekt/tau-tongue</code></pre>
+
+		<h2>yarn</h2>
+		<pre><code>yarn add @astralarkitekt/tau-tongue</code></pre>
+
+		<h2>Requirements</h2>
+		<ul>
+			<li>Node.js 18+ (ESM support)</li>
+			<li>TypeScript 5+ (recommended)</li>
+		</ul>
+
+		<h2>Import</h2>
+		<pre><code>import {'{'} TauTongueInterpreter {'}'} from '@astralarkitekt/tau-tongue';</code></pre>
+
+		<p>That's it. No build step, no config files, no peer dependencies. Just import and go.</p>
+		<p>Next: <a href="/quickstart/">Quick Start →</a></p>
+	</section>
+</Layout>
+
+<style>
+	.page-lead {
+		font-size: 1.15rem;
+		color: var(--color-text-muted);
+		margin-bottom: 2rem;
+	}
+
+	h2 {
+		margin-top: 2rem;
+		margin-bottom: 0.75rem;
+		color: var(--color-gold);
+	}
+
+	ul {
+		padding-left: 1.25rem;
+		margin-bottom: 1.5rem;
+	}
+
+	li {
+		margin-bottom: 0.5rem;
+		color: var(--color-text-muted);
+	}
+</style>

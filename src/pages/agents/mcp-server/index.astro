@@ -1,0 +1,361 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const mcpConfigJson = `{
+  "mcpServers": {
+    "tau-tongue": {
+      "command": "node",
+      "args": ["/path/to/tau-tongue-mcp/dist/index.js"]
+    }
+  }
+}`;
+---
+
+<Layout title="MCP Server — Tau-Tongue">
+	<h1>Tau-Tongue MCP Server</h1>
+	<p class="page-lead">
+		An <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP</a> server
+		that exposes the full <code>@astralarkitekt/tau-tongue</code> algebra to LLM clients —
+		Claude Desktop, VS Code Copilot, LM Studio, and anything else that speaks MCP — over
+		<code>stdio</code> transport.
+	</p>
+	<p class="page-lead">
+		Give any LLM the ability to interpret text through Pythagorean numerology, generate
+		recursive narrative structures, look up 256 symbolic operators, and work with the
+		archetype / resonance system — without needing to know the internals.
+	</p>
+
+	<div class="repo-badge">
+		<a href="https://github.com/astralarkitekt/tau-tongue-mcp" target="_blank" rel="noopener">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+			<span>astralarkitekt/tau-tongue-mcp</span>
+		</a>
+	</div>
+
+	<!-- Quick Start -->
+	<section>
+		<h2>Quick Start</h2>
+
+		<h3>Build</h3>
+		<pre><code>git clone https://github.com/astralarkitekt/tau-tongue-mcp.git
+cd tau-tongue-mcp
+npm install
+npm run build    # tsc → dist/</code></pre>
+
+		<h3>Claude Desktop</h3>
+		<p>Add to your <code>claude_desktop_config.json</code>:</p>
+		<pre><code set:text={mcpConfigJson} /></pre>
+
+		<h3>LM Studio</h3>
+		<p>Edit your <code>mcp.json</code> (Program tab → Install → Edit mcp.json):</p>
+		<pre><code set:text={mcpConfigJson} /></pre>
+
+		<h3>VS Code / Copilot / Continue</h3>
+		<p>
+			Same pattern — point your client's MCP config at
+			<code>node dist/index.js</code> with <code>stdio</code> transport.
+		</p>
+	</section>
+
+	<!-- Tools -->
+	<section>
+		<h2>Tools</h2>
+
+		<h3>Core Analysis</h3>
+		<div class="table-wrap">
+			<table>
+				<thead><tr><th>Tool</th><th>Parameters</th><th>Description</th></tr></thead>
+				<tbody>
+					<tr>
+						<td><code>interpret</code></td>
+						<td><code>input: string</code></td>
+						<td>Full Tau-Tongue symbolic analysis — returns numero cipher, digital root, resonance, archetype, symbolic equation, braid, antagonist, inflection points, and narrative interpretation.</td>
+					</tr>
+					<tr>
+						<td><code>generate_spine</code></td>
+						<td><code>spark: string</code>, <code>format: short | novelette | novella | novel | epic | saga</code></td>
+						<td>Generate a TauSpine narrative structure. Returns a flattened scene list with proto-equation, scene equations, and human-readable paths.</td>
+					</tr>
+					<tr>
+						<td><code>get_symbol</code></td>
+						<td><code>symbol?: string</code></td>
+						<td>Look up one symbol from the 256-glyph operator algebra, or omit to get all 256.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h3>Equation Decomposition</h3>
+		<div class="table-wrap">
+			<table>
+				<thead><tr><th>Tool</th><th>Parameters</th><th>Description</th></tr></thead>
+				<tbody>
+					<tr>
+						<td><code>get_interference_wave</code></td>
+						<td><code>input: string</code></td>
+						<td>Compute the braid interference wave from interpreted text.</td>
+					</tr>
+					<tr>
+						<td><code>get_narrative_palette</code></td>
+						<td><code>braid: string</code></td>
+						<td>Extract scene-function distribution from a braid string.</td>
+					</tr>
+					<tr>
+						<td><code>get_antagonist</code></td>
+						<td><code>equation: string</code></td>
+						<td>Derive the antagonist archetype and crucible from a symbolic equation.</td>
+					</tr>
+					<tr>
+						<td><code>extract_braid_digits</code></td>
+						<td><code>equation: string</code></td>
+						<td>Pull the raw digit braid from a symbolic equation string.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h3>Utilities</h3>
+		<div class="table-wrap">
+			<table>
+				<thead><tr><th>Tool</th><th>Parameters</th><th>Description</th></tr></thead>
+				<tbody>
+					<tr>
+						<td><code>convert_to_numbers</code></td>
+						<td><code>text: string</code></td>
+						<td>Pythagorean cipher — convert text to a digit string.</td>
+					</tr>
+					<tr>
+						<td><code>calculate_digital_root</code></td>
+						<td><code>numStr: string</code></td>
+						<td>Reduce a digit string to its digital root (preserves master numbers 11, 22).</td>
+					</tr>
+					<tr>
+						<td><code>cipher_cycle</code></td>
+						<td><code>cipher: string</code>, <code>resonance: number</code></td>
+						<td>Evolve a numerical signature through one cipher cycle.</td>
+					</tr>
+					<tr>
+						<td><code>generate_phonemetic_names</code></td>
+						<td><code>input: string</code>, <code>augment?: number</code>, <code>count?: number</code></td>
+						<td>Generate phonemically-derived character names from a numero cipher.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Resources -->
+	<section>
+		<h2>Resources</h2>
+		<p>The server also exposes reference data as MCP resources:</p>
+		<div class="table-wrap">
+			<table>
+				<thead><tr><th>URI</th><th>Description</th></tr></thead>
+				<tbody>
+					<tr><td><code>tau-tongue://symbols</code></td><td>Full 256-symbol operator algebra</td></tr>
+					<tr><td><code>tau-tongue://archetypes</code></td><td>11 archetypes (1–9, 11, 22) with extended descriptions</td></tr>
+					<tr><td><code>tau-tongue://resonances</code></td><td>11 resonances with descriptions</td></tr>
+					<tr><td><code>tau-tongue://formats</code></td><td>SpineFormat enum + fiction type map</td></tr>
+					<tr><td><code>tau-tongue://scene-functions</code></td><td>Scene function enum + archetype mappings</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Architecture -->
+	<section>
+		<h2>Architecture</h2>
+		<pre class="arch-diagram"><code>┌──────────────────────────────┐
+│  LLM Client (Claude, etc.)   │
+│  ────────────────────────── │
+│  Calls MCP tools via JSON    │
+└──────────┬───────────────────┘
+           │ stdio
+┌──────────▼───────────────────┐
+│  tau-tongue-mcp server       │
+│  src/index.ts                │
+│  ─────────────────────────── │
+│  McpServer (SDK v1.27)       │
+│  StdioServerTransport        │
+└──────────┬───────────────────┘
+           │ imports
+┌──────────▼───────────────────┐
+│  @astralarkitekt/tau-tongue  │
+│  v3.6.9                      │
+│  ─────────────────────────── │
+│  TauTongueInterpreter        │
+│  TauSpine / createTauSpine   │
+│  Symbol map, utilities       │
+└──────────────────────────────┘</code></pre>
+		<p class="arch-note">
+			The server is a single-file thin wrapper (<code>src/index.ts</code>). All domain logic
+			lives in the
+			<a href="https://github.com/AstralArkitekt/tau-tongue" target="_blank" rel="noopener">tau-tongue</a>
+			package — zero business logic duplication.
+		</p>
+	</section>
+
+	<!-- Stack -->
+	<section>
+		<h2>Stack</h2>
+		<div class="table-wrap">
+			<table>
+				<thead><tr><th>Component</th><th>Detail</th></tr></thead>
+				<tbody>
+					<tr><td>Runtime</td><td>Node.js ≥ 18</td></tr>
+					<tr><td>Language</td><td>TypeScript 5, ESM</td></tr>
+					<tr><td>MCP SDK</td><td><code>@modelcontextprotocol/sdk ^1.27</code></td></tr>
+					<tr><td>Transport</td><td><code>stdio</code></td></tr>
+					<tr><td>Domain lib</td><td><code>@astralarkitekt/tau-tongue ^3.6.9</code></td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Testing -->
+	<section>
+		<h2>Testing</h2>
+		<pre><code>npm test          # vitest — 26 e2e tests via InMemoryTransport</code></pre>
+		<p class="section-desc">
+			Tests exercise every tool, every resource, integration workflows, and listing verification.
+		</p>
+	</section>
+
+	<section class="usage-section">
+		<h2>Pair with the System Prompt</h2>
+		<p>
+			For the best results, feed the LLM the
+			<a href="/agents/system-prompt/">BraidCraft Interpreter Primer</a> as a system prompt
+			alongside the MCP tools. The prompt teaches narrative interpretation of equations; the
+			MCP server gives the model the ability to <em>generate</em> them.
+		</p>
+	</section>
+</Layout>
+
+<style>
+	.page-lead {
+		font-size: 1.1rem;
+		color: var(--color-text-muted);
+		margin-bottom: 1rem;
+		line-height: 1.8;
+	}
+
+	.page-lead + .page-lead {
+		margin-top: 0;
+	}
+
+	h2 {
+		margin-top: 2.5rem;
+		margin-bottom: 0.75rem;
+		color: var(--color-gold);
+	}
+
+	h3 {
+		margin-top: 1.5rem;
+		margin-bottom: 0.5rem;
+		color: var(--color-text);
+		font-size: 1.05rem;
+	}
+
+	.section-desc {
+		color: var(--color-text-muted);
+		margin-bottom: 1rem;
+		font-size: 0.95rem;
+	}
+
+	/* ---- Repo badge ---- */
+	.repo-badge {
+		margin-bottom: 1.5rem;
+	}
+
+	.repo-badge a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.45rem 1rem;
+		font-size: 0.85rem;
+		font-family: var(--font-mono);
+		color: var(--color-text);
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		text-decoration: none;
+		transition: all var(--transition-fast);
+	}
+
+	.repo-badge a:hover {
+		border-color: var(--color-cyan-dim);
+		background: var(--color-bg-elevated);
+	}
+
+	/* ---- Tables ---- */
+	.table-wrap {
+		overflow-x: auto;
+		margin: 0.5rem 0 1.5rem;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.88rem;
+	}
+
+	th {
+		text-align: left;
+		padding: 0.6rem 0.75rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--color-text-dim);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	td {
+		padding: 0.55rem 0.75rem;
+		color: var(--color-text-muted);
+		border-bottom: 1px solid var(--color-border);
+		vertical-align: top;
+	}
+
+	td code {
+		font-size: 0.82rem;
+		color: var(--color-cyan);
+	}
+
+	tr:last-child td {
+		border-bottom: none;
+	}
+
+	/* ---- Arch diagram ---- */
+	.arch-diagram {
+		background: var(--color-bg-deep);
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+		padding: 1.25rem 1.5rem;
+		overflow-x: auto;
+	}
+
+	.arch-diagram code {
+		font-size: 0.8rem;
+		line-height: 1.5;
+		color: var(--color-text-muted);
+	}
+
+	.arch-note {
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+		margin-top: 0.75rem;
+	}
+
+	/* ---- Usage ---- */
+	.usage-section {
+		margin-top: 3rem;
+	}
+
+	@media (max-width: 768px) {
+		table {
+			font-size: 0.82rem;
+		}
+	}
+</style>

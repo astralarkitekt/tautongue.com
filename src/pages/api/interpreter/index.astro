@@ -1,0 +1,107 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="TauTongueInterpreter — API Reference — Tau-Tongue">
+	<h1><code>TauTongueInterpreter</code></h1>
+	<p class="page-lead">
+		The core class. Instantiate it, call <code>.interpret()</code>, get everything.
+	</p>
+
+	<section>
+		<h2>Constructor</h2>
+		<pre><code>const interpreter = new TauTongueInterpreter(config?: TauTongueConfig);</code></pre>
+		<p>Pass an optional <a href="/api/config/"><code>TauTongueConfig</code></a> to override BraidCraft defaults.</p>
+
+		<h2>Methods</h2>
+
+		<div class="method">
+			<h3><code>interpret(input: string): TauTongueResult</code></h3>
+			<p>Full pipeline: text → digital root → equation → braid → crucible → narrative.</p>
+		</div>
+
+		<div class="method">
+			<h3><code>getCrucible(equation, digitalSum, resonance, archetype): string</code></h3>
+			<p>Extract the crucible operator and description from a symbolic equation.</p>
+		</div>
+
+		<div class="method">
+			<h3><code>getMicroCrucible(braidFunction): string</code></h3>
+			<p>Get a micro-crucible from a single braid function.</p>
+		</div>
+
+		<div class="method">
+			<h3><code>getAntagonist(equation): TauTongueAntagonist</code></h3>
+			<p>Extract the antagonist (longest braid) from the symbolic equation.</p>
+		</div>
+
+		<div class="method">
+			<h3><code>analyzeInterference(result): InflectionPoint[]</code></h3>
+			<p>Locate inflection points between braid functions and the interference wave.</p>
+		</div>
+
+		<div class="method">
+			<h3><code>getInterferenceWave(result): string</code></h3>
+			<p>Calculate the Braid Interference Wave.</p>
+		</div>
+
+		<div class="method">
+			<h3><code>extractNarrativePalette(braid): NarrativePalette</code></h3>
+			<p>Analyze the distribution of scene functions across the braid.</p>
+		</div>
+
+		<div class="method">
+			<h3><code>getFunctionDescription(func): string</code></h3>
+			<p>Get a prose description for a symbolic function string.</p>
+		</div>
+
+		<div class="method">
+			<h3><code>render(canvas, result, options?): void</code></h3>
+			<p>Render the tau spiral visualization on an HTML canvas.</p>
+		</div>
+
+		<h2>Legacy Interpreters</h2>
+		<p>The pre-config v1 and v2 interpreters are available as <code>TauTongueInterpreterV1</code> and <code>TauTongueInterpreterV2</code>. Use the primary v3 interpreter for new work.</p>
+	</section>
+</Layout>
+
+<style>
+	.page-lead {
+		font-size: 1.1rem;
+		color: var(--color-text-muted);
+		margin-bottom: 2rem;
+	}
+
+	h2 {
+		margin-top: 2.5rem;
+		margin-bottom: 0.75rem;
+		color: var(--color-gold);
+	}
+
+	.method {
+		padding: 1rem 1.25rem;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		margin-bottom: 0.75rem;
+	}
+
+	.method h3 {
+		font-size: 0.95rem;
+		margin-bottom: 0.5rem;
+		font-family: var(--font-mono);
+	}
+
+	.method h3 code {
+		background: none;
+		padding: 0;
+		color: var(--color-cyan);
+		font-size: 0.95rem;
+	}
+
+	.method p {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		margin: 0;
+	}
+</style>

@@ -1,0 +1,20 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="TauGlyphs Demo — Tau-Tongue">
+	<h1>TauGlyphs</h1>
+	<p class="page-lead">
+		Colored node graphs showing structural braid relationships.
+		Structure as color, connection as meaning.
+	</p>
+	<a href="https://tools.astralarchitecture.com/tau-tongue/demos/TauGlyphs.html" target="_blank" rel="noopener" class="launch-btn">
+		Launch Demo ↗
+	</a>
+</Layout>
+
+<style>
+	.page-lead { font-size: 1.1rem; color: var(--color-text-muted); margin-bottom: 2rem; }
+	.launch-btn { display: inline-flex; align-items: center; padding: 0.75rem 2rem; background: var(--color-cyan-dim); color: var(--color-text); border-radius: 8px; font-weight: 500; text-decoration: none; transition: all var(--transition-fast); }
+	.launch-btn:hover { background: var(--color-cyan); color: var(--color-bg-deep); }
+</style>

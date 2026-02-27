@@ -1,11 +1,368 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+	<section class="hero">
+		<div class="hero-badge">
+			<span class="badge-icon">⊛</span>
+			<span>v3.6.9 — MIT — Open Source</span>
+		</div>
+		<h1 class="hero-title">
+			<span class="title-tau">Tau-Tongue</span>
+		</h1>
+		<p class="hero-tagline">
+			A symbolic algebra for meaning-making and storytelling.
+		</p>
+		<p class="hero-description">
+			Feed it a Spark, get back a structure. A deterministic symbolic pipeline that transforms
+			text into structured narrative data. Pure algebraic structure — no AI, no neural network —
+			just mathematics surfacing archetypal patterns in language.
+		</p>
+
+		<div class="hero-expression">
+			<code>∂(1, [∇(3,4), ⊗(1,3,9,2,4,4,6), ≽(5,8), ⊛(7,2)])</code>
+		</div>
+
+		<div class="hero-actions">
+			<a href="/quickstart/" class="btn btn-primary">Get Started</a>
+			<a href="/demos/" class="btn btn-secondary">View Demos</a>
+			<a href="https://github.com/astralarkitekt/tau-tongue" target="_blank" rel="noopener" class="btn btn-ghost">GitHub →</a>
+		</div>
+	</section>
+
+	<section class="features">
+		<div class="feature-grid">
+			<div class="feature-card">
+				<span class="feature-icon">⊛</span>
+				<h3>256-Operator Algebra</h3>
+				<p>A complete symbolic system where every operator carries mathematical and metaphorical meaning. Entangle, transform, integrate, resonate — compose meaning algebraically.</p>
+			</div>
+			<div class="feature-card">
+				<span class="feature-icon">∿</span>
+				<h3>BraidCraft</h3>
+				<p>Equations decompose into braids — narrative threads that map to scenes, chapters, and arcs. The crucible emerges as the thematic core. The antagonist surfaces from structure alone.</p>
+			</div>
+			<div class="feature-card">
+				<span class="feature-icon">◇</span>
+				<h3>Config-Injectable</h3>
+				<p>Supply a <code>TauTongueConfig</code> and the entire pipeline adapts — Jungian archetypes, Norse runes, alchemical seals. The constraint doesn't change. The vocabulary does.</p>
+			</div>
+			<div class="feature-card">
+				<span class="feature-icon">△</span>
+				<h3>Deterministic</h3>
+				<p>Same input → same output. Every time. No randomness, no hidden weights. The algebra reduces, braids, and derives. The mathematics is the meaning.</p>
+			</div>
+			<div class="feature-card">
+				<span class="feature-icon">∞</span>
+				<h3>TauSpine</h3>
+				<p>Generate recursive narrative trees — short stories to epics. A spine gives you the skeleton of a story at any depth, from scenes to sagas.</p>
+			</div>
+			<div class="feature-card">
+				<span class="feature-icon">↑</span>
+				<h3>Visual Art</h3>
+				<p>Sigils, glyphs, alchemical seals, astrolabe orbits, aether fields — the algebra doesn't just describe structure. It paints it.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="quick-install">
+		<h2>Install</h2>
+		<pre><code>npm install @astralarkitekt/tau-tongue</code></pre>
+		<pre><code>import {'{'} TauTongueInterpreter {'}'} from '@astralarkitekt/tau-tongue';
+
+const interpreter = new TauTongueInterpreter();
+const result = interpreter.interpret('Once upon a time');
+
+console.log(result.archetype);        // "The Dreamweaver"
+console.log(result.resonance);        // "SOURCE"
+console.log(result.symbolicEquation); // "∂(1, [∇(3,4),⊗(1,3,9,2,4,4,6), ...])"
+console.log(result.crucible);         // The thematic core
+console.log(result.narrativeInterpretation);</code></pre>
+	</section>
+
+	<section class="demos-preview">
+		<h2>Demo Gallery</h2>
+		<p class="section-desc">Eight live demos — from full-result workbenches to sigil art to a Jungian chatbot. Same algebra, wildly different outputs.</p>
+		<div class="demo-grid">
+			<a href="/demos/interpreter/" class="demo-card">
+				<span class="demo-icon">△</span>
+				<strong>Interpreter</strong>
+				<span class="demo-desc">Full result workbench</span>
+			</a>
+			<a href="/demos/spine-generator/" class="demo-card">
+				<span class="demo-icon">⊕</span>
+				<strong>Spine Generator</strong>
+				<span class="demo-desc">Recursive narrative trees</span>
+			</a>
+			<a href="/demos/sigils/" class="demo-card">
+				<span class="demo-icon">∿</span>
+				<strong>TauSigils</strong>
+				<span class="demo-desc">Ethereal line drawings</span>
+			</a>
+			<a href="/demos/glyphs/" class="demo-card">
+				<span class="demo-icon">◇</span>
+				<strong>TauGlyphs</strong>
+				<span class="demo-desc">Colored node graphs</span>
+			</a>
+			<a href="/demos/alchemy/" class="demo-card">
+				<span class="demo-icon">∞</span>
+				<strong>TauAlchemy</strong>
+				<span class="demo-desc">Alchemical seal geometry</span>
+			</a>
+			<a href="/demos/astrolabe/" class="demo-card">
+				<span class="demo-icon">⊘</span>
+				<strong>TauAstrolabe</strong>
+				<span class="demo-desc">Celestial orbit visualization</span>
+			</a>
+			<a href="/demos/aether/" class="demo-card">
+				<span class="demo-icon">↑</span>
+				<strong>TauAether</strong>
+				<span class="demo-desc">Norse organic energy fields</span>
+			</a>
+			<a href="/demos/jung-tongue/" class="demo-card">
+				<span class="demo-icon">⊛</span>
+				<strong>Jung-Tongue</strong>
+				<span class="demo-desc">Jungian chatbot</span>
+			</a>
+		</div>
+	</section>
 </Layout>
+
+<style>
+	/* Hero */
+	.hero {
+		text-align: center;
+		padding: 4rem 0 3rem;
+	}
+
+	.hero-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.35rem 1rem;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 99px;
+		font-size: 0.8rem;
+		color: var(--color-text-muted);
+		margin-bottom: 1.5rem;
+	}
+
+	.badge-icon {
+		color: var(--color-gold);
+	}
+
+	.hero-title {
+		margin-bottom: 1rem;
+	}
+
+	.title-tau {
+		font-size: 3.5rem;
+		font-weight: 700;
+		background: linear-gradient(135deg, var(--color-gold-bright) 0%, var(--color-gold) 40%, var(--color-cyan) 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+
+	.hero-tagline {
+		font-size: 1.35rem;
+		color: var(--color-text);
+		margin-bottom: 1rem;
+		font-weight: 400;
+	}
+
+	.hero-description {
+		max-width: 640px;
+		margin: 0 auto 2rem;
+		font-size: 1rem;
+		line-height: 1.8;
+		color: var(--color-text-muted);
+	}
+
+	.hero-expression {
+		margin-bottom: 2.5rem;
+	}
+
+	.hero-expression code {
+		font-size: 1.15rem;
+		padding: 0.75rem 1.5rem;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		color: var(--color-gold);
+		letter-spacing: 0.02em;
+	}
+
+	.hero-actions {
+		display: flex;
+		gap: 1rem;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.65rem 1.5rem;
+		border-radius: 8px;
+		font-size: 0.925rem;
+		font-weight: 500;
+		text-decoration: none;
+		transition: all var(--transition-fast);
+		cursor: pointer;
+		border: 1px solid transparent;
+	}
+
+	.btn-primary {
+		background: var(--color-cyan-dim);
+		color: var(--color-text);
+		border-color: var(--color-cyan-dim);
+	}
+
+	.btn-primary:hover {
+		background: var(--color-cyan);
+		color: var(--color-bg-deep);
+	}
+
+	.btn-secondary {
+		background: var(--color-bg-elevated);
+		color: var(--color-gold);
+		border-color: var(--color-gold-dim);
+	}
+
+	.btn-secondary:hover {
+		border-color: var(--color-gold);
+		background: var(--color-bg-hover);
+	}
+
+	.btn-ghost {
+		color: var(--color-text-muted);
+		border-color: var(--color-border);
+	}
+
+	.btn-ghost:hover {
+		color: var(--color-text);
+		border-color: var(--color-border-hover);
+	}
+
+	/* Features */
+	.features {
+		padding: 3rem 0;
+	}
+
+	.feature-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 1.25rem;
+	}
+
+	.feature-card {
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+		padding: 1.5rem;
+		transition: border-color var(--transition-fast);
+	}
+
+	.feature-card:hover {
+		border-color: var(--color-border-hover);
+	}
+
+	.feature-icon {
+		display: block;
+		font-size: 1.5rem;
+		color: var(--color-gold);
+		margin-bottom: 0.75rem;
+	}
+
+	.feature-card h3 {
+		font-size: 1.05rem;
+		margin-bottom: 0.5rem;
+		color: var(--color-text);
+	}
+
+	.feature-card p {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		line-height: 1.6;
+		margin: 0;
+	}
+
+	/* Quick install */
+	.quick-install {
+		padding: 3rem 0;
+	}
+
+	.quick-install h2 {
+		margin-bottom: 1rem;
+	}
+
+	/* Demos preview */
+	.demos-preview {
+		padding: 3rem 0 4rem;
+	}
+
+	.demos-preview h2 {
+		margin-bottom: 0.5rem;
+	}
+
+	.section-desc {
+		color: var(--color-text-muted);
+		margin-bottom: 1.5rem;
+	}
+
+	.demo-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 0.75rem;
+	}
+
+	.demo-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 1rem 1.25rem;
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+		text-decoration: none;
+		transition: all var(--transition-fast);
+	}
+
+	.demo-card:hover {
+		border-color: var(--color-cyan-dim);
+		background: var(--color-bg-elevated);
+	}
+
+	.demo-icon {
+		font-size: 1.25rem;
+		color: var(--color-gold);
+	}
+
+	.demo-card strong {
+		color: var(--color-text);
+		font-size: 0.925rem;
+	}
+
+	.demo-desc {
+		font-size: 0.8rem;
+		color: var(--color-text-dim);
+	}
+
+	@media (max-width: 768px) {
+		.title-tau {
+			font-size: 2.5rem;
+		}
+
+		.hero {
+			padding: 3rem 0 2rem;
+		}
+
+		.hero-expression code {
+			font-size: 0.85rem;
+			padding: 0.5rem 1rem;
+		}
+	}
+</style>
