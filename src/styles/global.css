@@ -38,6 +38,7 @@
 
   /* Sidebar */
   --sidebar-width:       260px;
+  /* On mobile the sidebar var is still used by the component but layout ignores it */
   --sidebar-width-collapsed: 0px;
 
   /* Content */
@@ -112,6 +113,7 @@ code {
   border-radius: 4px;
   font-size: 0.9em;
   color: var(--color-gold);
+  word-break: break-word;
 }
 
 pre {
@@ -120,6 +122,7 @@ pre {
   border-radius: 8px;
   padding: 1.25rem;
   overflow-x: auto;
+  max-width: 100%;
   margin-bottom: 1.5rem;
 }
 

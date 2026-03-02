@@ -183,6 +183,8 @@ console.log(result.narrativeInterpretation);</code></pre>
 
 	.hero-expression {
 		margin-bottom: 2.5rem;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
 	}
 
 	.hero-expression code {
@@ -193,6 +195,9 @@ console.log(result.narrativeInterpretation);</code></pre>
 		border-radius: 8px;
 		color: var(--color-gold);
 		letter-spacing: 0.02em;
+		display: inline-block;
+		white-space: nowrap;
+		word-break: normal;
 	}
 
 	.hero-actions {
@@ -352,17 +357,29 @@ console.log(result.narrativeInterpretation);</code></pre>
 	}
 
 	@media (max-width: 768px) {
-		.title-tau {
-			font-size: 2.5rem;
+		.hero {
+			padding: 2rem 0 1.5rem;
 		}
 
-		.hero {
-			padding: 3rem 0 2rem;
+		.title-tau {
+			font-size: 2.25rem;
+		}
+
+		.hero-tagline {
+			font-size: 1.1rem;
 		}
 
 		.hero-expression code {
-			font-size: 0.85rem;
-			padding: 0.5rem 1rem;
+			font-size: 0.75rem;
+			padding: 0.5rem 0.75rem;
+		}
+
+		.feature-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.demo-grid {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>
