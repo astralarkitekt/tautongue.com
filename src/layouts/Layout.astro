@@ -1,16 +1,16 @@
 ---
-import '../styles/global.css';
-import Sidebar from '../components/Sidebar.astro';
-import Footer from '../components/Footer.astro';
+import "../styles/global.css";
+import Sidebar from "../components/Sidebar.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
-	title?: string;
-	description?: string;
+  title?: string;
+  description?: string;
 }
 
 const {
-	title = 'Tau-Tongue — A symbolic algebra for meaning-making and storytelling',
-	description = 'A deterministic symbolic pipeline that transforms text into structured narrative data. Pure algebraic structure — no AI, no neural network — just mathematics surfacing archetypal patterns in language.',
+  title = "Tau-Tongue — A symbolic algebra for meaning-making and storytelling",
+  description = "A deterministic symbolic pipeline that transforms text into structured narrative data. Pure algebraic structure — no AI, no neural network — just mathematics surfacing archetypal patterns in language.",
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -18,116 +18,139 @@ const currentPath = Astro.url.pathname;
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/png" href="/logo-192x192.png" />
-		<link rel="apple-touch-icon" href="/logo-192x192.png" />
-		<meta name="description" content={description} />
-		<meta name="generator" content={Astro.generator} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:type" content="website" />
-		<meta property="og:image" content="/logo-512x512.png" />
-		<title>{title}</title>
-	</head>
-	<body>
-		<div class="site-wrapper">
-			<Sidebar currentPath={currentPath} />
-			<div class="main-area">
-				<button class="sidebar-toggle" aria-label="Toggle navigation" id="sidebar-toggle">
-					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-						<line x1="3" y1="6" x2="21" y2="6" />
-						<line x1="3" y1="12" x2="21" y2="12" />
-						<line x1="3" y1="18" x2="21" y2="18" />
-					</svg>
-				</button>
-				<main class="content-area">
-					<div class="content-fence">
-						<slot />
-					</div>
-				</main>
-				<Footer />
-			</div>
-		</div>
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6KLQ9CMKQD"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
 
-		<script>
-			const toggle = document.getElementById('sidebar-toggle');
-			const wrapper = document.querySelector('.site-wrapper');
-			toggle?.addEventListener('click', () => {
-				wrapper?.classList.toggle('sidebar-open');
-			});
-		</script>
-	</body>
+      gtag("config", "G-6KLQ9CMKQD");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo-192x192.png" />
+    <link rel="apple-touch-icon" href="/logo-192x192.png" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/logo-512x512.png" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="site-wrapper">
+      <Sidebar currentPath={currentPath} />
+      <div class="main-area">
+        <button
+          class="sidebar-toggle"
+          aria-label="Toggle navigation"
+          id="sidebar-toggle"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <main class="content-area">
+          <div class="content-fence">
+            <slot />
+          </div>
+        </main>
+        <Footer />
+      </div>
+    </div>
+
+    <script>
+      const toggle = document.getElementById("sidebar-toggle");
+      const wrapper = document.querySelector(".site-wrapper");
+      toggle?.addEventListener("click", () => {
+        wrapper?.classList.toggle("sidebar-open");
+      });
+    </script>
+  </body>
 </html>
 
 <style>
-	.site-wrapper {
-		display: flex;
-		min-height: 100vh;
-		width: 100%;
-	}
+  .site-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
 
-	.main-area {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		min-height: 100vh;
-		min-width: 0;
-		margin-left: var(--sidebar-width);
-		transition: margin-left var(--transition-base);
-	}
+  .main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 0;
+    margin-left: var(--sidebar-width);
+    transition: margin-left var(--transition-base);
+  }
 
-	.content-area {
-		flex: 1;
-		width: 100%;
-		padding: var(--content-padding);
-		min-width: 0;
-	}
+  .content-area {
+    flex: 1;
+    width: 100%;
+    padding: var(--content-padding);
+    min-width: 0;
+  }
 
-	.content-fence {
-		max-width: var(--content-max-width);
-		margin: 0 auto;
-		width: 100%;
-		overflow-wrap: break-word;
-		word-wrap: break-word;
-	}
+  .content-fence {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
 
-	.sidebar-toggle {
-		display: none;
-		position: fixed;
-		top: 1rem;
-		left: 1rem;
-		z-index: 1000;
-		background: var(--color-bg-elevated);
-		border: 1px solid var(--color-border);
-		color: var(--color-text-muted);
-		border-radius: 8px;
-		padding: 0.5rem;
-		cursor: pointer;
-		transition: all var(--transition-fast);
-	}
+  .sidebar-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    border-radius: 8px;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
 
-	.sidebar-toggle:hover {
-		color: var(--color-cyan);
-		border-color: var(--color-cyan-dim);
-	}
+  .sidebar-toggle:hover {
+    color: var(--color-cyan);
+    border-color: var(--color-cyan-dim);
+  }
 
-	@media (max-width: 768px) {
-		.main-area {
-			margin-left: 0;
-			max-width: 100vw;
-		}
+  @media (max-width: 768px) {
+    .main-area {
+      margin-left: 0;
+      max-width: 100vw;
+    }
 
-		.content-area {
-			padding: 3.5rem 1rem 1.5rem;
-			max-width: 100vw;
-		}
+    .content-area {
+      padding: 3.5rem 1rem 1.5rem;
+      max-width: 100vw;
+    }
 
-		.sidebar-toggle {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-		}
-	}
+    .sidebar-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
 </style>
