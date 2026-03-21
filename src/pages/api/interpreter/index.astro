@@ -13,52 +13,84 @@ import Layout from '../../../layouts/Layout.astro';
 		<pre><code>const interpreter = new TauTongueInterpreter(config?: TauTongueConfig);</code></pre>
 		<p>Pass an optional <a href="/api/config/"><code>TauTongueConfig</code></a> to override BraidCraft defaults.</p>
 
-		<h2>Methods</h2>
+				<h2>Methods</h2>
 
-		<div class="method">
-			<h3><code>interpret(input: string): TauTongueResult</code></h3>
-			<p>Full pipeline: text → digital root → equation → braid → crucible → narrative.</p>
-		</div>
+				<div class="method">
+					<h3><code>getCrucibleFunction(equation: string): string</code> <span style="color:var(--color-gold);font-size:0.8em;">New in 3.9.0</span></h3>
+					<p>Extract just the crucible operator/function from a symbolic equation.</p>
+				</div>
 
-		<div class="method">
-			<h3><code>getCrucible(equation, digitalSum, resonance, archetype): string</code></h3>
-			<p>Extract the crucible operator and description from a symbolic equation.</p>
-		</div>
+			<div class="method">
+				<h3><code>interpret(input: string): TauTongueResult</code></h3>
+				<p>Full pipeline: text → digital root → equation → braid → crucible → narrative.</p>
+			</div>
 
-		<div class="method">
-			<h3><code>getMicroCrucible(braidFunction): string</code></h3>
-			<p>Get a micro-crucible from a single braid function.</p>
-		</div>
+			<div class="method">
+				<h3><code>calculateVDS(result: TauTongueResult): VDSResult</code></h3>
+				<p>Analyze braid/interference collisions to determine fracticulation eligibility and variant counts. Returns a <code>VDSResult</code> with scores for each braid.</p>
+			</div>
 
-		<div class="method">
-			<h3><code>getAntagonist(equation): TauTongueAntagonist</code></h3>
-			<p>Extract the antagonist (longest braid) from the symbolic equation.</p>
-		</div>
+			<div class="method">
+				<h3><code>fracticulateBraid(equation: string, count: 1 | 2 | 3, resonance: number): Promise&lt;BraidVariant[]&gt;</code></h3>
+				<p>Generate up to 3 fracticulated variants of a braid function. Used for narrative branching and advanced analysis.</p>
+			</div>
 
-		<div class="method">
-			<h3><code>analyzeInterference(result): InflectionPoint[]</code></h3>
-			<p>Locate inflection points between braid functions and the interference wave.</p>
-		</div>
+			<div class="method">
+				<h3><code>fricticulatize(result: TauTongueResult): Promise&lt;TauTongueResult&gt;</code></h3>
+				<p>Enrich a <code>TauTongueResult</code> with fracticulated braid variants (if eligible). Returns a new result with <code>variants</code> arrays on each braid.</p>
+			</div>
 
-		<div class="method">
-			<h3><code>getInterferenceWave(result): string</code></h3>
-			<p>Calculate the Braid Interference Wave.</p>
-		</div>
+			<div class="method">
+				<h3><code>getCrucible(equation, digitalSum, resonance, archetype): string</code></h3>
+				<p>Extract the crucible operator and description from a symbolic equation.</p>
+			</div>
 
-		<div class="method">
-			<h3><code>extractNarrativePalette(braid): NarrativePalette</code></h3>
-			<p>Analyze the distribution of scene functions across the braid.</p>
-		</div>
+			<div class="method">
+				<h3><code>getMicroCrucible(braidFunction): string</code></h3>
+				<p>Get a micro-crucible from a single braid function.</p>
+			</div>
 
-		<div class="method">
-			<h3><code>getFunctionDescription(func): string</code></h3>
-			<p>Get a prose description for a symbolic function string.</p>
-		</div>
+			<div class="method">
+				<h3><code>getAntagonist(equation): TauTongueAntagonist</code></h3>
+				<p>Extract the antagonist (longest braid) from the symbolic equation.</p>
+			</div>
 
-		<div class="method">
-			<h3><code>render(canvas, result, options?): void</code></h3>
-			<p>Render the tau spiral visualization on an HTML canvas.</p>
-		</div>
+			<div class="method">
+				<h3><code>analyzeInterference(result): InflectionPoint[]</code></h3>
+				<p>Locate inflection points between braid functions and the interference wave.</p>
+			</div>
+
+			<div class="method">
+				<h3><code>getInterferenceWave(result): number[]</code></h3>
+				<p>Calculate the Braid Interference Wave.</p>
+			</div>
+
+			<div class="method">
+				<h3><code>extractNarrativePalette(braid): NarrativePalette</code></h3>
+				<p>Analyze the distribution of scene functions across the braid.</p>
+			</div>
+
+			<div class="method">
+				<h3><code>getFunctionDescription(func): string</code></h3>
+				<p>Get a prose description for a symbolic function string. <b>Note:</b> As of 3.9.0, the returned description no longer includes the operator symbol prefix.</p>
+			</div>
+
+			<div class="method">
+				<h3><code>render(canvas, result, options?): void</code></h3>
+				<p>Render the tau spiral visualization on an HTML canvas.</p>
+			</div>
+
+		<h2>Standalone Fracticulation Helpers <span style="color:var(--color-gold);font-size:0.8em;">New in 3.9.0</span></h2>
+		<p>You can now use these helpers directly without instantiating the interpreter:</p>
+		<pre><code>import {'{'} fracticulateBraid, fracticulatize {'}'} from '@astralarkitekt/tau-tongue';
+
+		const braidVariants = await fracticulateBraid('∇(3,4,5)', 3, 7);
+		// Returns up to 3 braid variants for the given equation and resonance
+
+		const result = interpreter.interpret('Once upon a time');
+		const enriched = await fracticulatize(result);
+		// Returns a TauTongueResult with .variants arrays on eligible braids
+		</code></pre>
 
 		<h2>Legacy Interpreters</h2>
 		<p>The pre-config v1 and v2 interpreters are available as <code>TauTongueInterpreterV1</code> and <code>TauTongueInterpreterV2</code>. Use the primary v3 interpreter for new work.</p>

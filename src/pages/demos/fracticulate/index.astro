@@ -1,0 +1,37 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="Fracticulate Demo — Tau-Tongue">
+  <h1>Fracticulate</h1>
+  <p class="page-lead">
+    Explore narrative branching, VDS pressure scoring, and braid variant generation. This demo visualizes the fracticulation process and variant evolution in Tau-Tongue.
+  </p>
+  <a href="https://tools.astralarchitecture.com/tau-tongue/demos/TauFracticulate.html" 
+     target="_blank" rel="noopener" class="launch-btn">
+    Launch Demo ↗
+  </a>
+</Layout>
+
+<style>
+  .page-lead { 
+    font-size: 1.1rem; 
+    color: var(--color-text-muted); 
+    margin-bottom: 2rem; 
+  }
+  .launch-btn { 
+    display: inline-flex; 
+    align-items: center; 
+    padding: 0.75rem 2rem; 
+    background: var(--color-cyan-dim); 
+    color: var(--color-text); 
+    border-radius: 8px; 
+    font-weight: 500; 
+    text-decoration: none; 
+    transition: all var(--transition-fast); 
+  }
+  .launch-btn:hover { 
+    background: var(--color-cyan); 
+    color: var(--color-bg-deep); 
+  }
+</style>

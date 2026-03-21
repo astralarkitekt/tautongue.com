@@ -1,0 +1,105 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="Config Generator Demo — Tau-Tongue">
+  <h1>Config Generator</h1>
+  <p class="page-lead">
+    Visually build and export TauTongueConfig files for custom archetype, resonance, and operator systems. This tool helps you generate valid TypeScript configs for the Tau-Tongue library.
+  </p>
+    <a href="https://tools.astralarchitecture.com/tau-tongue/demos/TauConfigGenerator.html" 
+       target="_blank" rel="noopener" class="launch-btn">
+      Launch Demo ↗
+    </a>
+
+    <section class="how-to-section">
+      <h2>How to use a custom <code>TauTongueConfig</code></h2>
+      <ol>
+        <li>
+          <strong>Build your config:</strong> Use the Config Generator above to define your archetypes, resonances, and operators. Click <b>Export</b> to copy the generated <code>TauTongueConfig</code> object.
+        </li>
+        <li>
+          <strong>Import and use in code:</strong> Paste your config into your TypeScript/JavaScript project and pass it to the <code>TauTongueInterpreter</code> constructor:
+          <pre><code>
+import &#123; TauTongueInterpreter &#125; from '@astralarkitekt/tau-tongue';
+import &#123; MY_TAU_CONFIG &#125; from './my-tau-config';
+
+const interpreter = new TauTongueInterpreter(MY_TAU_CONFIG);
+const result = interpreter.interpret('Your input here');
+</code></pre>
+        </li>
+        <li>
+          <strong>Optional: Use with other demos/tools:</strong> Many Tau-Tongue demos accept a config object. Paste your config into the appropriate field or code section to see your custom system in action.
+        </li>
+      </ol>
+      <p class="how-to-note">
+        <b>Tip:</b> You can mix and match archetypes, resonances, and operators to create entirely new symbolic systems. The config is fully type-safe in TypeScript, but also works in plain JS.
+      </p>
+    </section>
+  </Layout>
+</Layout>
+
+<style>
+  .page-lead { 
+    font-size: 1.1rem; 
+    color: var(--color-text-muted); 
+    margin-bottom: 2rem; 
+  }
+  .launch-btn { 
+    display: inline-flex; 
+    align-items: center; 
+    padding: 0.75rem 2rem; 
+    background: var(--color-cyan-dim); 
+    color: var(--color-text); 
+    border-radius: 8px; 
+    font-weight: 500; 
+    text-decoration: none; 
+    transition: all var(--transition-fast); 
+  }
+  .launch-btn:hover { 
+    background: var(--color-cyan); 
+    color: var(--color-bg-deep); 
+  }
+
+  .how-to-section {
+  margin-top: 2.5rem;
+  background: var(--color-bg-surface);
+  border-radius: 10px;
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.07);
+}
+.how-to-section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--color-gold, #f0c050);
+}
+.how-to-section ol {
+  margin-left: 1.2rem;
+  margin-bottom: 1.2rem;
+  color: var(--color-text);
+}
+.how-to-section li {
+  margin-bottom: 1.1rem;
+  line-height: 1.7;
+}
+.how-to-section pre {
+  background: var(--color-bg-elevated);
+  color: var(--color-gold, #f0c050);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  font-size: 0.98rem;
+  margin: 0.7rem 0 0.7rem 0;
+  overflow-x: auto;
+}
+.how-to-section code {
+  font-family: var(--font-code, 'JetBrains Mono', monospace);
+  font-size: 0.98em;
+  background: none;
+  color: var(--color-gold, #f0c050);
+}
+.how-to-note {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
+}
+</style>

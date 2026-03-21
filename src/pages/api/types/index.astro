@@ -6,6 +6,9 @@ const types = [
 	{ name: 'TauTongueResult', desc: 'Complete pipeline output — archetype, equation, braid, crucible, narrative' },
 	{ name: 'TauTongueAntagonist', desc: 'The antagonist extracted from the longest braid' },
 	{ name: 'BraidInterpretation', desc: 'Interpreted braid structure' },
+	{ name: 'BraidVariant', desc: 'A fracticulated variant of a braid function (fractal branch)' },
+	{ name: 'BraidVariantScore', desc: 'Variant Determination Score for a braid (fracticulation eligibility)' },
+	{ name: 'VDSResult', desc: 'Result of VDS analysis: scores, branch count, pressure, cap' },
 	{ name: 'InflectionPoint', desc: 'Narrative pivot points from interference analysis' },
 	{ name: 'NarrativePalette', desc: 'Scene function distribution across the braid' },
 	{ name: 'RenderOptions', desc: 'Canvas rendering options for tau spiral' },
@@ -27,13 +30,16 @@ const types = [
 	<p class="page-lead">All exported TypeScript types.</p>
 
 	<pre><code>import type {'{'} 
-  TauTongueConfig,
-  TauTongueResult,
-  TauTongueAntagonist,
-  BraidInterpretation,
-  InflectionPoint,
-  NarrativePalette,
-  // ... 
+	TauTongueConfig,
+	TauTongueResult,
+	TauTongueAntagonist,
+	BraidInterpretation,
+	BraidVariant,
+	BraidVariantScore,
+	VDSResult,
+	InflectionPoint,
+	NarrativePalette,
+	// ... 
 {'}'} from '@astralarkitekt/tau-tongue';</code></pre>
 
 	<div class="type-list">
